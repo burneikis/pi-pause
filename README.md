@@ -4,6 +4,8 @@ A [pi](https://github.com/earendil-works/pi) extension that pauses a running age
 
 Toggle with `ctrl+shift+s` (configurable, see below) or `/pause`. While paused the working row says how to resume. Escape still aborts as usual, and resumes first.
 
+**Note:** this extension replaces the built-in `bash` tool with an identical one whose timeout stops counting while paused. If another extension also registers a `bash` tool, whichever loads last wins.
+
 ## What gets paused
 
 | Phase | How |
@@ -20,7 +22,6 @@ Toggle with `ctrl+shift+s` (configurable, see below) or `/pause`. While paused t
 
 - A long pause mid-stream holds an HTTP response open. A 4-minute pause on Anthropic completed fine. Much longer pauses may hit a server or proxy timeout, and pi then retries the request.
 - Timeouts of tools other than `bash` keep counting while paused.
-- Another extension that also registers a `bash` tool replaces this one, or this one replaces it, depending on load order.
 - A `sleep` counts wall time even while stopped, so a `sleep 30` paused past its end returns as soon as it resumes.
 - While a tool runs, `SIGSTOP` goes to every descendant of pi, including MCP servers and subagent processes.
 - Work done in-process by a tool (for example a `fetch`) is not stopped. Only its result is held.
@@ -39,5 +40,5 @@ The key format is described in pi's `docs/keybindings.md`. Run `/reload` after c
 ## Install
 
 ```
-pi install ~/Code/pi-pause
+pi install git:github.com/burneikis/pi-pause
 ```
