@@ -1,0 +1,16 @@
+{
+  "name": "pi-pause",
+  "version": "1.0.0",
+  "description": "Pause and resume a running pi agent without aborting it or adding to its context",
+  "keywords": ["pi-package", "pi-extension"],
+  "license": "MIT",
+  "author": "Alexander Burneikis",
+  "type": "module",
+  "files": ["index.ts", "README.md", "LICENSE"],
+  "pi": {
+    "extensions": ["./index.ts"]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  }
+}
