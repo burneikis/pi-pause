@@ -1,8 +1,19 @@
 import { execFileSync } from "node:child_process";
-import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { getAgentDir, type ExtensionAPI, type ExtensionContext } from "@earendil-works/pi-coding-agent";
+import type { KeyId } from "@earendil-works/pi-tui";
 
-const SHORTCUT = "ctrl+shift+s";
+const DEFAULT_SHORTCUT: KeyId = "ctrl+shift+s";
 const STATUS_KEY = "pause";
+
+function configuredShortcut(): KeyId {
+  try {
+    const config = JSON.parse(readFileSync(join(getAgentDir(), "pause.json"), "utf8"));
+    if (typeof config.shortcut === "string" && config.shortcut.trim()) return config.shortcut.trim() as KeyId;
+  } catch {}
+  return DEFAULT_SHORTCUT;
+}
 
 function descendantPids(rootPid: number): number[] {
   let table: string;
@@ -40,6 +51,7 @@ function signalAll(pids: number[], signal: NodeJS.Signals): number[] {
 }
 
 export default function (pi: ExtensionAPI) {
+  const shortcut = configuredShortcut();
   let resumeWaiters: Array<() => void> = [];
   let paused = false;
   let frozenPids: number[] = [];
@@ -50,7 +62,7 @@ export default function (pi: ExtensionAPI) {
     const theme = ctx.ui.theme;
     ctx.ui.setStatus(STATUS_KEY, theme.fg("warning", "PAUSED"));
     ctx.ui.setWorkingIndicator({ frames: [theme.fg("warning", "||")] });
-    ctx.ui.setWorkingMessage(`Paused (${SHORTCUT} or /pause to resume)`);
+    ctx.ui.setWorkingMessage(`Paused (${shortcut} or /pause to resume)`);
   };
 
   const clearPaused = (ctx: ExtensionContext) => {
@@ -125,7 +137,7 @@ export default function (pi: ExtensionAPI) {
   });
   pi.on("session_shutdown", async (_event, ctx) => resume(ctx));
 
-  pi.registerShortcut(SHORTCUT, {
+  pi.registerShortcut(shortcut, {
     description: "Pause or resume the running agent",
     handler: async (ctx) => toggle(ctx),
   });

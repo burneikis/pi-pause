@@ -2,7 +2,7 @@
 
 A [pi](https://github.com/earendil-works/pi) extension that pauses a running agent and resumes it later, without aborting the run and without adding anything to the conversation.
 
-Toggle with `ctrl+shift+s` or `/pause`. While paused the footer shows `PAUSED` and the working row says how to resume. Escape still aborts as usual, and resumes first.
+Toggle with `ctrl+shift+s` (configurable, see below) or `/pause`. While paused the footer shows `PAUSED` and the working row says how to resume. Escape still aborts as usual, and resumes first.
 
 ## What gets paused
 
@@ -21,6 +21,16 @@ Toggle with `ctrl+shift+s` or `/pause`. While paused the footer shows `PAUSED` a
 - While a tool runs, `SIGSTOP` goes to every descendant of pi, including MCP servers and subagent processes.
 - Work done in-process by a tool (for example a `fetch`) is not stopped. Only its result is held.
 - The elapsed time on a tool includes the paused time.
+
+## Configuration
+
+To change the shortcut, create `~/.pi/agent/pause.json` (or `$PI_CODING_AGENT_DIR/pause.json`):
+
+```json
+{ "shortcut": "alt+s" }
+```
+
+The key format is described in pi's `docs/keybindings.md`. Run `/reload` after changing it. Avoid keys pi already uses, such as `ctrl+p`, which cycles models.
 
 ## Install
 
