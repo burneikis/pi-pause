@@ -1,5 +1,5 @@
 {
-  "name": "@burneikis/pi-pause",
+  "name": "pi-pause",
   "version": "1.0.0",
   "description": "Pause and resume a running pi agent without aborting it or adding to its context",
   "keywords": [
@@ -30,8 +30,5 @@
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": "*",
     "@earendil-works/pi-tui": "*"
-  },
-  "publishConfig": {
-    "access": "public"
   }
 }

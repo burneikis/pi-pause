@@ -40,7 +40,7 @@ The key format is described in pi's `docs/keybindings.md`. Run `/reload` after c
 ## Install
 
 ```
-pi install npm:@burneikis/pi-pause
+pi install npm:pi-pause
 ```
 
 Or from GitHub:
